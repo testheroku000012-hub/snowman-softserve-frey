@@ -11,6 +11,8 @@ def main() -> None:
     os.makedirs(os.path.dirname(DST), exist_ok=True)
     with open(SRC, "rb") as f:
         data = f.read()
+    if not data.startswith(b"\x89PNG"):
+        raise ValueError("entry.png is not a PNG")
     with open(DST, "wb") as f:
         f.write(data)
 
